@@ -1,7 +1,7 @@
 #ifndef _MULTI_AUDIO_INTERNAL_H
 #define _MULTI_AUDIO_INTERNAL_H
 
-#include "include/pico/multi_audio_i2s.h"
+#include "pico/multi_audio_i2s.h"
 #include "hardware/pio.h"
 #include "hardware/dma.h"
 
@@ -15,9 +15,7 @@ CU_REGISTER_DEBUG_PINS(audio_timing)
 #define i2s_dma_configure_size DMA_SIZE_32
 #endif
 
-#define audio_pio __CONCAT(pio, PICO_AUDIO_I2S_PIO)
-#define GPIO_FUNC_PIOx __CONCAT(GPIO_FUNC_PIO, PICO_AUDIO_I2S_PIO)
-#define DREQ_PIOx_TX0 __CONCAT(__CONCAT(DREQ_PIO, PICO_AUDIO_I2S_PIO), _TX0)
+// Legacy single-channel macros removed - using dynamic PIO selection for multi-channel
 #define MAX_CHANNELS 8
 
 // Global state structures

@@ -3,6 +3,13 @@ cmake_minimum_required(VERSION 3.13)
 # Include the Pico SDK import script
 include(pico_sdk_import.cmake)
 
+# Include Pico Extras for audio support
+include(FetchContent)
+if(DEFINED ENV{PICO_EXTRAS_PATH} AND EXISTS $ENV{PICO_EXTRAS_PATH})
+    set(PICO_EXTRAS_PATH $ENV{PICO_EXTRAS_PATH})
+    include(${PICO_EXTRAS_PATH}/external/pico_extras_import.cmake)
+endif()
+
 # Set project name
 project(multi_audio_i2s C CXX ASM)
 
@@ -11,9 +18,6 @@ set(CMAKE_C_STANDARD 11)
 
 # Initialize the Pico SDK
 pico_sdk_init()
-
-# Generate PIO header from .pio file
-pico_generate_pio_header(multi_audio_i2s ${CMAKE_CURRENT_LIST_DIR}/multi_audio_i2s.pio)
 
 # Create the multi_audio_i2s library
 add_library(multi_audio_i2s
@@ -39,25 +43,13 @@ target_link_libraries(multi_audio_i2s
     pico_audio
 )
 
+# Generate PIO header from .pio file
+pico_generate_pio_header(multi_audio_i2s ${CMAKE_CURRENT_LIST_DIR}/multi_audio_i2s.pio)
+
 # Compile definitions
 target_compile_definitions(multi_audio_i2s PRIVATE
     PICO_AUDIO_I2S_DATA_PIN=28
     PICO_AUDIO_I2S_CLOCK_PIN_BASE=26
 )
 
-# Example program (optional)
-add_executable(multi_audio_example
-    examples/basic_example.c
-)
-
-target_link_libraries(multi_audio_example
-    multi_audio_i2s
-    pico_stdlib
-)
-
-# Enable stdio via USB
-pico_enable_stdio_usb(multi_audio_example 1)
-pico_enable_stdio_uart(multi_audio_example 0)
-
-# Create map/bin/hex/uf2 files
-pico_add_extra_outputs(multi_audio_example)
+# Example program would go here when examples/ directory exists

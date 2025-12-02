@@ -142,7 +142,8 @@ void audio_i2s_set_enabled(bool enabled) {
             }
         }
 
-        pio_sm_set_enabled(audio_pio, shared_state.pio_sm, enabled);
+        PIO pio = (PICO_AUDIO_I2S_PIO == 0) ? pio0 : pio1;
+        pio_sm_set_enabled(pio, shared_state.pio_sm, enabled);
 
         audio_enabled = enabled;
     }

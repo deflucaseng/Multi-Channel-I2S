@@ -137,15 +137,6 @@ extern "C" {
 const audio_format_t *multi_audio_i2s_setup(const audio_format_t *intended_audio_format,
                                             const multi_audio_i2s_config_t *config);
 
-/** \brief Set up system to output I2S audio (legacy single-channel)
- * \ingroup pico_audio_i2s
- *
- * \param intended_audio_format \todo
- * \param config The configuration to apply.
- */
-const audio_format_t *audio_i2s_setup(const audio_format_t *intended_audio_format,
-                                               const audio_i2s_config_t *config);
-
 
 /** \brief Connect audio producer to I2S output with full control over buffering
  * \ingroup pico_audio_i2s

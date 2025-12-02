@@ -8,7 +8,8 @@ void update_pio_frequency(uint32_t sample_freq) {
     assert(system_clock_frequency < 0x40000000);
     uint32_t divider = system_clock_frequency * 4 / sample_freq; // avoid arithmetic overflow
     assert(divider < 0x1000000);
-    pio_sm_set_clkdiv_int_frac(audio_pio, shared_state.pio_sm, divider >> 8u, divider & 0xffu);
+    PIO pio = (PICO_AUDIO_I2S_PIO == 0) ? pio0 : pio1;
+    pio_sm_set_clkdiv_int_frac(pio, shared_state.pio_sm, divider >> 8u, divider & 0xffu);
     shared_state.freq = sample_freq;
 }
 

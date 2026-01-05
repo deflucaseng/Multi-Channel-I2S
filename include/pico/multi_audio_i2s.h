@@ -112,6 +112,11 @@ extern "C" {
 #define PICO_AUDIO_I2S_CLOCK_PINS_SWAPPED 0
 #endif
 
+// Maximum number of I2S channels supported
+#ifndef MAX_CHANNELS
+#define MAX_CHANNELS 8
+#endif
+
 // todo this needs to come from a build config
 /** \brief Base configuration structure used when setting up
  * \ingroup pico_audio_i2s
@@ -120,7 +125,7 @@ extern "C" {
       uint8_t channel_count;              // Number of I2S channels
       uint8_t *data_pins;                 // Array of data pins (one per channel)
       uint8_t *clock_pin_bases;           // Array of clock pin bases (one per channel)
-      uint8_t *dma_channels;              // Array of DMA channels (one per channel)  
+      uint8_t *dma_channels;              // Array of DMA channels (one per channel)
       uint8_t *pio_sms;                   // Array of PIO state machines (one per channel)
       uint8_t *pio_blocks;                // Array of PIO blocks (0 or 1, one per channel)
       bool shared_clocks;                 // true = share LRCLK/BCLK across channels
